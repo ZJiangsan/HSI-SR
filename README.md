@@ -18,7 +18,7 @@ The underlying abundance-Gram method is **previous work**; this repository docum
 
 The legacy `scripts/07_restrans21_40band_5fold.py` belongs to an earlier development protocol and **must not** be used to reproduce the final submitted manuscript's 20,000-epoch experiments. Use the new `restrans_dual15/` and `nir802_prediction/` scripts instead.
 
-## Final prediction protocol
+## Historical prediction protocol (superseded by December 2026 reviewer revision)
 
 - Inputs: genuine 40-band HSI, RGB-only reconstruction, RGB+802 reconstruction and 802-only reconstruction.
 - Matched labels: 148 wheat sections, each `15 × 100 × 40`.
