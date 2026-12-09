@@ -1,0 +1,145 @@
+{
+  "source_date": "2026-12-09",
+  "sources": [
+    "Drones_Clean_Rerun_2026.zip",
+    "Drones_Complete_Reviewer_Revision_Tools.zip",
+    "Drones_CNMf_Misalignment_Tools_FIXED.zip"
+  ],
+  "files": [
+    {
+      "path": "clean_rerun/summary.slurm",
+      "bytes": 340,
+      "sha256": "73195eb4008e98f86e935f27af6296f40f343f700654989876c677e252b8aec3"
+    },
+    {
+      "path": "clean_rerun/gpu_fold.slurm",
+      "bytes": 809,
+      "sha256": "de3b881f81149ec628ccc48adfd16f359200f1c437996f375964f81ecefc3163"
+    },
+    {
+      "path": "clean_rerun/plsr.slurm",
+      "bytes": 492,
+      "sha256": "9080ad437355a54c60a81811c2ddb2ea11c98e8edffda36fe56434d6724cd873"
+    },
+    {
+      "path": "clean_rerun/preflight.py",
+      "bytes": 4198,
+      "sha256": "e2933decefc66b5d15a5e1fb91f75df1bf7d095b08b267e022367b552fdb0636"
+    },
+    {
+      "path": "clean_rerun/README_GITHUB.md",
+      "bytes": 1022,
+      "sha256": "ff1100dc25fce1aadf01432619c09bce951c888c4379640bdf5c1e59260b0945"
+    },
+    {
+      "path": "clean_rerun/audit_drones_completed.py",
+      "bytes": 8384,
+      "sha256": "0d96ab6aad58b7c87a4e48039f88c8c1f71a3c077529a923874ce52848d795cf"
+    },
+    {
+      "path": "clean_rerun/paired_plsr_bootstrap.py",
+      "bytes": 7222,
+      "sha256": "1b846ed2cff56c920509d3611b1cec1f1078f26963269fc7fda4b4a0739b06ec"
+    },
+    {
+      "path": "clean_rerun/review_validation.py",
+      "bytes": 9619,
+      "sha256": "5440bcd265268eef1db5ccef1a1dcd2512a638349619d5a06ec1e807060e7b54"
+    },
+    {
+      "path": "clean_rerun/spectral.slurm",
+      "bytes": 372,
+      "sha256": "338175130eeb3cdd300c99ad4b805aeb437a55436c3db85c169bde4f9e9733b7"
+    },
+    {
+      "path": "clean_rerun/README.md",
+      "bytes": 3879,
+      "sha256": "b333b1ad0b7bee428ca0793e02d4eee74c8c8aaa2766da1a725a2441f5186f71"
+    },
+    {
+      "path": "clean_rerun/aggregate_seeds.py",
+      "bytes": 3139,
+      "sha256": "51c6915599b11b49dbec3d42e8b2ecc902bb5099064bca3a812fed2a58cabd0f"
+    },
+    {
+      "path": "clean_rerun/review_plsr_audited.py",
+      "bytes": 3302,
+      "sha256": "5f08f58f017339105eae966eea5d79ca3e61956c4886aa096651278979bf2186"
+    },
+    {
+      "path": "clean_rerun/submit_clean.sh",
+      "bytes": 1383,
+      "sha256": "d02a082e2d9ccb830c2d855e2e2ff7306ec3acf9aecccd460e4a2ff65d060ad8"
+    },
+    {
+      "path": "clean_rerun/review_summary.py",
+      "bytes": 3556,
+      "sha256": "69a799a313057f8a40f42382160c2b447340da0b245e5d81867f24e7f3c4f55e"
+    },
+    {
+      "path": "cnmf_baseline/README.md",
+      "bytes": 390,
+      "sha256": "fbcfa9f33aada32a353a9f8e66b3e0c8acd526c6c4cf7ac630056304b247e393"
+    },
+    {
+      "path": "cnmf_baseline/evaluate_cnmf.py",
+      "bytes": 2646,
+      "sha256": "267fe101feb50d05d3c055ee9127ed0a4f139037542e7b07c1f6e5051423b093"
+    },
+    {
+      "path": "cnmf_baseline/prepare_cnmf.py",
+      "bytes": 3787,
+      "sha256": "3d1ac6230af3d34ff09f3e718e55c069f738865ac8a57f5f5df9680f62f37420"
+    },
+    {
+      "path": "additional_revision_utilities/review_plsr.py",
+      "bytes": 3477,
+      "sha256": "2cf6f1ecd40302d6b2c89c6586f479724222fa487e2c75a590862166c5169033"
+    },
+    {
+      "path": "additional_revision_utilities/review_diagnostics.py",
+      "bytes": 7426,
+      "sha256": "6e3a9b1290b0359908fead0b6c89a74c91047bebb116479f2e7fc2fe3e7cb438"
+    },
+    {
+      "path": "additional_revision_utilities/review_validation.py",
+      "bytes": 9612,
+      "sha256": "0d77930c765f21e831cd8ebc7a6ef5b59b0046117b5bc47cc5621e284fcf0ff9"
+    },
+    {
+      "path": "additional_revision_utilities/review_convergence.py",
+      "bytes": 1029,
+      "sha256": "a745f0952c4e03056fd5f56f89d7b8de823cdbc17c0121a10b7ec3b209a0a8d6"
+    },
+    {
+      "path": "additional_revision_utilities/README.md",
+      "bytes": 367,
+      "sha256": "391bf3b5a25dad8dd54cfa5d0e61cd57fda03c330c6c86c8fbb1538ac037b19c"
+    },
+    {
+      "path": "additional_revision_utilities/review_cnmf.py",
+      "bytes": 2502,
+      "sha256": "4f52aaa2c31f9ad26b4986aa3a13887f64eff3ba8884fb3366d27346f619855e"
+    },
+    {
+      "path": "additional_revision_utilities/review_bicubic.py",
+      "bytes": 2134,
+      "sha256": "e68762f2e3424b1d4a8b67fdf3b0d18508adcb99dd3448b0765cd1982e73a06e"
+    },
+    {
+      "path": "additional_revision_utilities/review_reconstruction_summary.py",
+      "bytes": 1893,
+      "sha256": "342995ab16d092e4e395015cf0f79e77cdaf4737ab71814e9704e9112cff90be"
+    },
+    {
+      "path": "additional_revision_utilities/review_summary.py",
+      "bytes": 3556,
+      "sha256": "69a799a313057f8a40f42382160c2b447340da0b245e5d81867f24e7f3c4f55e"
+    },
+    {
+      "path": "additional_revision_utilities/review_reconstruction.py",
+      "bytes": 4316,
+      "sha256": "9c8f2a1d515557281a6d8f7729b91bdeae1becf76e7739857f34892b062c378b"
+    }
+  ]
+}
