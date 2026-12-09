@@ -1,21 +1,35 @@
-# Reproduction guide (December 2026 manuscript)
+# Reproducing the December 2026 Drones revised manuscript
 
-Use the maintained workspace at [manuscript_2026](manuscript_2026/README.md). The historical workflow is archived at [legacy/scripts](legacy/scripts/).
+The authoritative corrected analysis lives under **[manuscript_2026/](manuscript_2026/README.md)**. The untouched historical experiment scripts are under **[legacy/scripts/](legacy/scripts/)**.
 
-## Auditable now
+## Reproduce current supervised evaluation (Trinity environment)
+
+Prerequisites: original Sony/Mjolnir 40-band prepared HDF5, matched-section manifest and measured traits, RGB-only and RGB+802 reconstruction files, original ResTrans21 network source from `legacy/scripts/restrans_dual15/train_genuine_dual.py`, working `~/venvs/nerfstudio` and Slurm.
 
 ```bash
-python manuscript_2026/run.py verify       # audit stored numerical summaries
-python manuscript_2026/run.py figure3 --crop 300 300 300 300
-python manuscript_2026/run.py bootstrap --input ~/DronesRevision2026/all_oof_predictions.csv
+cd ~/HSI-SR/manuscript_2026/clean_rerun
+# Optional: BASE, REPO, OUT environment overrides.
+bash submit_clean.sh
 ```
 
-All CSVs under `manuscript_2026/results/` are **transcriptions of completed revision results**, not newly computed from raw images. The Figure 3 script reconstructs the composite and SAM / single-band error maps from saved HDF5 cubes (it does not fit the mapper). Bootstrap can recompute PLSR plot-clustered contrasts from **actual paired, plot/section-aligned OOF predictions** only.
+`preflight.py` asserts 148 sections / 50 plots, checks nonoverlapping outer/inner group splits and data shapes, verifies the 802 nm band is reference-derived, hashes key inputs, and aborts before GPU jobs on failure. `gpu_fold.slurm` submits 15 jobs (3 seeds × 5 folds, up to 5 GPUs), each running `review_validation.py`. `plsr.slurm` runs `review_plsr_audited.py`; `summary.slurm` runs `aggregate_seeds.py`, which writes pooled OOF, neural seed metrics and paired plot-cluster bootstrap. The 20,000-epoch per-epoch Adam reset pertains only to the **historical** supervised workflow; this corrected rerun retains Adam state and uses inner-selection early stopping.
 
-## Full end-to-end reconstruction and supervised training
+The original *unsupervised* 40-band reconstruction remains field-specific and is not refitted by the clean supervised rerun. See `manuscript_2026/scripts/base/` for its original preparation and reconstruction implementation, plus `manuscript_2026/clean_rerun/audit_drones_completed.py` for comparison audits.
 
-`manuscript_2026/scripts/base/` retains the reconstruction sources that continue to apply (pretraining, Sony guide preparation, original RGB-only and RGB+802 abundance-Gram implementations, RGB resolution ablation, matched-section preparation). These scripts still contain original Trinity absolute-path assumptions and require source imagery, masks and pretrained weights. Consult source comments and change paths before running.
+## Figure 3 and archived numerical summaries
 
-**Not bundled yet:** the exact completed clean rerun code for nested five-outer-parent-plot GroupKFold supervised ResTrans21 (three seeds, development-only selection and scaling), associated PLSR fitting code, output predictions, and CNMF baseline implementation. Those files must be exported from the Trinity revision directories before claiming the repository alone can regenerate the complete revised paper. Historical `legacy/scripts/restrans_dual15/` and `legacy/scripts/nir802_prediction/` are NOT substitutes.
+```bash
+python manuscript_2026/run.py verify
+python manuscript_2026/run.py figure3 --crop 300 300 300 300
+python manuscript_2026/run.py bootstrap --input ~/DronesCleanRerun2026/seed42/all_oof_predictions.csv
+```
 
-The original repository's `results/` directory represents historical rather than corrected validation, so do not use its `results/functional_validation/*` files as revised manuscript results.
+The separate Figure 3 script reads the saved original reconstructions and verifies native Mjolnir channel selection; it does **not** retrain the mapper. Numerical `manuscript_2026/results/*.csv` are archived results from the manuscript; `verify` checks consistency, not that fresh training occurred.
+
+## CNMF and bicubic
+
+`manuscript_2026/cnmf_baseline/prepare_cnmf.py` and `evaluate_cnmf.py` are available; the specific external CNMF optimizer used to produce the archived output is not included. Original bicubic and diagnostics scripts are provided under `manuscript_2026/additional_revision_utilities/`.
+
+## Historical experiments
+
+The scripts in `legacy/scripts/` are kept byte-for-byte as an archival record. **Do not use the old fertilizer-stratified section-level folds to reproduce the current manuscript's plot-grouped validation.** Results in the repository root `results/` likewise describe the older experiment.
