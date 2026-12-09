@@ -1,41 +1,53 @@
-# Manuscript-aligned analysis package — Drones 4759183
+# Drones 4759183 — corrected manuscript analysis and source
 
-This workspace combines the *applicable original reconstruction code* with the *newer revision evaluation and plotting tools*, while separating the older supervised study from the revised five-outer-plot evaluation. The historical scripts are preserved byte-for-byte in [../legacy/scripts](../legacy/scripts).
+This directory merges the original, *still applicable* cross-sensor HSI reconstruction code with the actual December 2026 reviewer-revision supervised rerun scripts, plus spectral-baseline tooling and archived summary numbers.
 
-## Layout
+## File layout
 
 ```text
 manuscript_2026/
-  run.py                          # one command for checks/figure/bootstrap
-  scripts/
-    base/                         # unchanged applicable legacy reconstruction and data prep
-    revision/                     # Figure 3 regeneration and paired plot-bootstrap
-  results/                        # archived revised manuscript numerical summary CSVs
-  README.md
+  clean_rerun/                    # 15 GPU jobs (5 GroupKFold × 3 seeds), PLSR, checks
+    submit_clean.sh              # input audit + Slurm submission
+    review_validation.py         # correct supervised ResTrans21 protocol
+    review_plsr_audited.py        # nested GroupKFold PLSR
+    preflight.py                 # audited source inputs and split IDs
+    aggregate_seeds.py          # pooled OOF, 3-seed sensitivity and 10k bootstrap
+  scripts/base/                 # unchanged original reconstruction source
+  scripts/revision/             # visual Figure 3 and bootstrap script
+  cnmf_baseline/                # CNMF preparation/evaluation, not its optimizer
+  additional_revision_utilities/
+  results/                      # published revision summary CSVs
+  run.py                        # verify / figure3 / bootstrap / original source wrappers
+  verify_manuscript_metrics.py # consistency check on archived CSVs
 ```
 
-## What can be reproduced from this repository
+All 24 old scripts are preserved under `../legacy/scripts/`, including the original network architecture file imported by the corrected supervised rerun. The original results under `../results/` are historical.
 
-**Summary verification** `python manuscript_2026/run.py verify` validates that the common mask, 3-seed RMSE/MAE/SAM, CNMF/bicubic comparisons, and five PLSR rows match the archived published numerical summaries, checking numerical consistency and bootstrap seed statistics. This is a summary-data consistency check, not a rerun from original HDF5 or training data.
+## Quick verification
 
-**Figure 3** `python manuscript_2026/run.py figure3 --crop 300 300 300 300` calls the saved-cube visualization script. It requires the three genuine/reconstructed HDF5 cubes and the Sony RGB guide, defaulting to the original Trinity `~/RGB2msi/hyspex_mjolnir1024` paths. Additional script options can be passed after the subcommand, e.g. `--reference`, `--guide`, `--rgb-only`, `--rgb-nir`, `--output`. HSI color: R/G/B = 653.282/548.079/460.410 nm, SAM computed on 39 bands excluding directly observed 802.320 nm; show 548.079 and 933.823 nm single-band errors; 300×300 pixels at processed 0.1m sampling. The previous Figure 3 crop coordinates were not archived; the example reproduced crop and its metadata should be retained with the figure.
+```bash
+python manuscript_2026/run.py verify
+python manuscript_2026/run.py figure3 --crop 300 300 300 300
+python manuscript_2026/run.py bootstrap --input ~/DronesCleanRerun2026/seed42/all_oof_predictions.csv
+```
 
-**PLSR bootstrap** `python manuscript_2026/run.py bootstrap --input /path/to/all_oof_predictions.csv` recomputes plot-cluster paired confidence intervals. It requires real test predictions with identical parent-plot/section IDs for both representations. It will fail on missing or mismatched IDs rather than silently pairing rows.
+Use the `bootstrap` option on real plot/section-aligned PLSR OOF predictions (not archived aggregate metrics). Each seed's OOF rows are checked independently.
 
-**Original reconstruction and guide preparation** `scripts/base/00_…` to `06_…` are retained source files, not modernized to work independently of the original Trinity filesystem. Running any of these requires the exact archived sensor files, 40-band Mjolnir encoder/decoder weights, and preparation outputs. Their historical defaults and original artifact names are retained.
+## Execute the corrected supervised analysis
 
-## Updated scientific protocol (not supplied as executable rerun code)
+```bash
+cd ~/HSI-SR/manuscript_2026/clean_rerun
+bash submit_clean.sh
+```
 
-- 148 labeled sections belonging to 50 parent plots.
-- Outer evaluation: five GroupKFold splits by parent-plot ID; checkpoint selection within development-only plot groups.
-- Supervised training-only normalization and target transformations; supervised seeds 42, 43 and 44; pooled outer out-of-fold evaluation.
-- Independent unsupervised mapping for the **current field**, with frozen spectral encoder and decoder and no target labels used. The mapper remains **transductive** even when downstream supervised validation is plot-held-out.
-- PLSR fitted within nested grouped development splits. PLSR results are not reseeded for each neural seed.
-- Common-mask reconstruction comparison: 996,608 pixels across 40 bands, Gram RGB+802 vs Gram RGB-only vs tested CNMF vs bicubic. CNMF output normalized numerically from stored 8-bit scale.
-- Low-res input simulated by Gaussian filtering (sigma=0.5) and eightfold downsampling; single 802.320nm high-resolution NIR guide derived from reference imagery, not third-camera measurement.
+Prerequisites: files documented in `clean_rerun/README_GITHUB.md`, network source at `legacy/scripts/restrans_dual15/train_genuine_dual.py`, `~/venvs/nerfstudio`, access to Trinity Slurm. An input preflight runs before any GPU jobs. Output remains in `~/DronesCleanRerun2026` unless `OUT` is set.
 
-## Reproduction boundary
+## Data and scientific scope
 
-The exact *current* GroupKFold ResTrans21 training implementation, PLSR fitting script, CNMF run settings/script and the large original HDF5/prediction products are not present in this GitHub archive. They should be added from the completed Trinity rerun, with environment versions and file hashes, before the repository can claim full **end-to-end** reproduction. The present package reproduces selected analysis outputs and verifies archived result consistency; the old 20,000-epoch/section-stratified protocol is preserved for provenance only.
+- Source data: 148 labeled sections nested in 50 parent plots; 40 selected native Mjolnir bands; 802.320 nm guide derived from HR Mjolnir reference.
+- Reconstruction: one unsupervised, transductive mapper fitted to the observed field; synthesized LR-HSI by Gaussian blur and ×8 downsampling; decoder/encoder pretrained and frozen for mapper fitting.
+- Corrected downstream prediction: outer GroupKFold on parent-plot IDs, development-only inner checkpoint selection and training-only normalization, 3 neural seeds (42–44); PLSR uses nested grouped model selection.
+- Baselines: common-mask RMSE/MAE/SAM for Gram RGB-only, Gram RGB+802, bicubic and tested CNMF; CNMF outputs normalized from their stored 8-bit representation.
+- Figure 3 native bands: 653.282, 548.079, 460.410 nm color channels; 548.079 and 933.823 nm per-band image/error maps; SAM computed without the 802.320-nm anchor.
 
-Do not run `legacy/scripts/07_restrans21_40band_5fold.py` for current manuscript results.
+**Limits of this archive:** The actual corrected training *scripts* are included, but original input HDF5, source images, model weights, executed Slurm output logs and outer-OOF predictions are not included due to size/external data provenance. The original third-party CNMF solver and its exact tuning are still missing. Reproduction of every manuscript result requires those artifacts. Available scripts were syntax-checked during package consolidation; do not conflate that with a full HPC rerun performed inside GitHub.
