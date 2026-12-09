@@ -1,26 +1,26 @@
-# HSI-SR: December 2026 revised Drones manuscript
+# Registration-Free Sony–Mjolnir HSI reconstruction for wheat phenotyping
 
-**Current, manuscript-aligned workspace:** [manuscript_2026/](manuscript_2026/README.md)  
-**Preserved historical code:** [legacy/scripts/](legacy/scripts/)  
-**Original historical result files:** [results/](results/)  
-**Initial revision numerical archive:** [reviewer_revision_2026/](reviewer_revision_2026/)
+Repository for the manuscript **Registration-Free Fusion of Independently Acquired UAV RGB and Hyperspectral Imagery for Field-Scale Wheat Phenotyping** (Drones manuscript `drones-4759183`).
 
-The paper evaluates case-specific, registration-free abundance-Gram 40-band reconstruction using independently acquired Sony RGB and HySpex Mjolnir field imagery, with a separate supervised wheat-trait evaluation.
+## Where to start
 
-## Which version to use?
+- **[manuscript_2026/](manuscript_2026/README.md)** — corrected December 2026 reviewer-revision analysis, scripts, PLSR, multi-seed GroupKFold ResTrans21 rerun, numerical summaries, Figure 3 and baseline utilities.
+- **[manuscript_2026/clean_rerun/](manuscript_2026/clean_rerun/README_GITHUB.md)** — complete available Trinity Slurm source for 15 GPU tasks (3 seeds × 5 outer parent-plot folds), input auditing, nested supervised evaluation, PLSR and postflight result aggregation.
+- **[legacy/scripts/](legacy/scripts/)** — all 24 original source files, retained for provenance, including original section-level, fertilizer-stratified supervised training.
+- **[results/](results/)** — historical summary results; not the corrected December 2026 supervised metrics.
+- **[reviewer_revision_2026/](reviewer_revision_2026/README.md)** — initial revision summaries and plotting/bootstrap script snapshots (retained for traceability).
 
-The earlier `scripts/` directory contained the initial 2018-data training workflow: 20,000 epoch maximum, 5 fertilizer-stratified *section-level* folds, full-dataset scaling, and test/validation fold checkpoint selection. These scripts were moved unmodified to `legacy/scripts/` **and are not the corrected supervised manuscript protocol**.
-
-`manuscript_2026/` contains all source files currently available for the December 2026 revision: unchanged reconstruction/preparation implementation copied from the historical workflow where still applicable, the newer Figure 3 and plot-bootstrap scripts, curated numerical summaries, a consistency validator, and one command-line entry point. It intentionally does **not** misrepresent historical supervised code as the corrected parent-plot-grouped training implementation. See the manifest/limitations there.
-
-### Quick start
+## Revision commands on Trinity
 
 ```bash
-python manuscript_2026/run.py verify
+git clone https://github.com/ZJiangsan/HSI-SR.git
+cd HSI-SR
+python manuscript_2026/run.py verify        # check archived revised summary values
 python manuscript_2026/run.py figure3 --crop 300 300 300 300
-python manuscript_2026/run.py bootstrap --input ~/DronesRevision2026/all_oof_predictions.csv
+cd manuscript_2026/clean_rerun
+bash submit_clean.sh                        # requires original Trinity inputs and Slurm
 ```
 
-The latter commands require real saved HDF5 cubes and out-of-fold predictions on Trinity. The original field data, model weights, full 5-outer-fold × 3-seed corrected neural training script and large training outputs are **not bundled**; see [manuscript_2026/README.md](manuscript_2026/README.md).
+**Scientific scope:** an unsupervised, acquisition-specific abundance-Gram mapper fits the single study field; it is not a pretrained cross-field calibration. The high-resolution 802.320-nm guide is extracted from the same Mjolnir HR reference used for evaluation; LR-HSI is synthesized by downsampling. The Sony RGB and Mjolnir imagery were independently acquired, without dense inter-sensor registration. Parent-plot-held-out prediction reduces supervised evaluation leakage but does **not** demonstrate unseen-field generalization of the transductive mapper.
 
-The 802.320-nm guide is extracted from the high-resolution Mjolnir reference (not an independent NIR camera); LR-HSI is synthetically downsampled; the unsupervised mapper is transductive, fitted to the study field. Plot-held-out validation applies to the **supervised crop-trait models**, not unseen-field reconstruction.
+**Reproducibility boundary:** The recovered clean-rerun and PLSR *source code* is now included. Large original source images, HDF5 cubes, neural checkpoints, and saved out-of-fold predictions still must be supplied from Trinity. The exact third-party optimizer source and tuning used for the tested CNMF output was not in the available archives; we provide preparation/evaluation tools. Repository documentation should therefore not be read as a verified one-command rerun of every manuscript table on a new computer.
