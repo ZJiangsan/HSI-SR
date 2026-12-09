@@ -1,0 +1,6 @@
+representation,DM_R2_pooled_OOF,NC_R2_pooled_OOF,NU_R2_pooled_OOF,provenance
+Genuine_HSI,0.852,0.637,0.905,manuscript_table_6
+RGB_plus_802_reconstruction,0.785,0.634,0.835,manuscript_table_6
+Direct_RGB_plus_802,0.766,0.615,0.817,manuscript_table_6
+RGB_only_reconstruction,0.758,0.729,0.802,manuscript_table_6
+Direct_RGB,0.666,0.645,0.732,manuscript_table_6
