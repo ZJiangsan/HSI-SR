@@ -1,3 +1,5 @@
+> **December 2026 peer-review revision:** The **current corrected Drones manuscript** uses 50-parent-plot held-out outer GroupKFold evaluation, inner development-only selection, training-only scaling, and 3 neural seeds. The earlier fertilizer-stratified section-level 20,000-epoch results described below are **historical** and do not reproduce the revised reported validation. See [reviewer_revision_2026/README.md](reviewer_revision_2026/README.md) for the revision protocol, separately archived summary results, Figure 3 reproduction, and paired plot-cluster bootstrap. The full GPU rerun inputs, weights, and all intermediate outputs are not committed here.
+
 # Registration-Free Cross-Sensor Hyperspectral Reconstruction for Wheat Trait Prediction
 
 Research scripts for registration-free cross-sensor hyperspectral reconstruction from independently acquired Sony RGB and HySpex Mjolnir HSI, with functional validation on spring-wheat dry matter (DM), nitrogen content (NC), and nitrogen uptake (NU).

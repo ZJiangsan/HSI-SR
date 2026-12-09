@@ -1,0 +1,5 @@
+method,RMSE,MAE,SAM_degrees,mask_valid_pixels,provenance
+Gram_RGB_plus_802_seed0,0.02272997,0.01598535,2.2995065,996608,revision_manuscript_common_mask
+Gram_RGB_only_seed0,0.07003546,0.04886722,4.99706,996608,revision_manuscript_common_mask
+CNMF_tested_implementation,0.04359718,0.02930234,2.6087613,996608,revision_manuscript_common_mask
+Bicubic_LR_HSI,0.04896282,0.03269585,2.68091243,996608,revision_manuscript_common_mask

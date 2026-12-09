@@ -1,3 +1,5 @@
+> **December 2026 peer-review revision:** The **current corrected Drones manuscript** uses 50-parent-plot held-out outer GroupKFold evaluation, inner development-only selection, training-only scaling, and 3 neural seeds. The earlier fertilizer-stratified section-level 20,000-epoch results described below are **historical** and do not reproduce the revised reported validation. See [reviewer_revision_2026/README.md](reviewer_revision_2026/README.md) for the revision protocol, separately archived summary results, Figure 3 reproduction, and paired plot-cluster bootstrap. The full GPU rerun inputs, weights, and all intermediate outputs are not committed here.
+
 # Reproduction instructions — final manuscript protocol
 
 **Important:** Do not follow the earlier 150-epoch plot-GroupKFold instructions. The final manuscript uses 20,000 epochs and five fertilizer-stratified section-level folds across four representations. This repository provides scripts; original field images, pretrained spectral encoder/decoder weights and other large artifacts must be supplied separately.
