@@ -2,7 +2,7 @@
 
 # Reproduction instructions — final manuscript protocol
 
-**Important:** Do not follow the earlier 150-epoch plot-GroupKFold instructions. The final manuscript uses 20,000 epochs and five fertilizer-stratified section-level folds across four representations. This repository provides scripts; original field images, pretrained spectral encoder/decoder weights and other large artifacts must be supplied separately.
+**Historical workflow (superseded):** The steps below document the original 20,000-epoch fertilizer-stratified section-level analysis; they do **not** reproduce the December 2026 revised manuscript's corrected five-outer-parent-plot-GroupKFold evaluation. For revised analysis notes, current numerical summaries, and available scripts, use [reviewer_revision_2026](reviewer_revision_2026/README.md). Original field images, pretrained model weights, and completed HPC output files must be supplied separately.
 
 ## 1. Reconstruct the two main guide configurations
 
